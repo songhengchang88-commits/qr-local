@@ -1,20 +1,14 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>二维码</title>
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>手动添加</title>
 <style>body{font-family:system-ui,sans-serif;text-align:center;padding:32px;background:#fff;color:#111}
-button{font-size:20px;padding:14px 28px}.box{display:inline-block;margin:20px;vertical-align:top}
-.qr{display:flex;justify-content:center}</style></head>
-<body><h2>依次扫这三个二维码，哪个能导入告诉我</h2><button id="b">生成二维码</button><div id="out"></div>
+button{font-size:20px;padding:14px 28px}.big{font-size:26px;word-break:break-all;margin:16px auto;max-width:900px}
+#qr{display:flex;justify-content:center;margin-top:20px}</style></head>
+<body><h2>小火箭手动添加</h2><button id="b">显示地址</button><div id="out"></div><div id="qr"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 document.getElementById('b').addEventListener('click',async function(){
 try{var v=(await navigator.clipboard.readText()).trim();var u=new URL(v);
-var variants=[
- 'URnetwork = https, '+u.hostname+', '+(u.port||'443'),
- '[Proxy]\nURnetwork = https, '+u.hostname+', '+(u.port||'443')+'\n[Rule]\nFINAL,URnetwork',
- 'https,'+u.hostname+','+(u.port||'443')
-];
-var out=document.getElementById('out');out.innerHTML='';
-variants.forEach(function(t,i){var d=document.createElement('div');d.className='box';
-d.innerHTML='<h3>第'+(i+1)+'个</h3><div class="qr"></div>';out.appendChild(d);
-new QRCode(d.querySelector('.qr'),{text:t,width:320,height:320,correctLevel:QRCode.CorrectLevel.M});});
-this.textContent='二维码已生成';}catch(e){this.textContent='生成失败：'+e.message;}});
+document.getElementById('out').innerHTML='<div class="big">类型：HTTPS</div><div class="big">地址：'+u.hostname+'</div><div class="big">端口：'+(u.port||'443')+'</div><div class="big">用户名和密码：不用填</div><p>用手机相机扫下面二维码，复制地址，再粘贴到小火箭地址栏</p>';
+var qr=document.getElementById('qr');qr.innerHTML='';
+new QRCode(qr,{text:u.hostname,width:340,height:340,correctLevel:QRCode.CorrectLevel.M});
+this.textContent='已显示';}catch(e){this.textContent='失败：'+e.message;}});
 </script></body></html>
