@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>二维码</title>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px;background:#fff;color:#111}
+button{font-size:20px;padding:14px 28px}#qr{display:flex;justify-content:center;margin-top:32px}</style></head>
+<body><h2>用小火箭扫这个二维码</h2><button id="b">生成二维码</button><div id="qr"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+document.getElementById('b').addEventListener('click',async function(){
+try{var v=(await navigator.clipboard.readText()).trim();var qr=document.getElementById('qr');qr.innerHTML='';
+if(v){new QRCode(qr,{text:v,width:380,height:380,correctLevel:QRCode.CorrectLevel.M});this.textContent='二维码已生成';}
+else{this.textContent='剪贴板是空的';}}catch(e){this.textContent='读取剪贴板被拒绝，请允许权限后重试';}});
+</script></body></html>
