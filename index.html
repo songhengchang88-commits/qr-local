@@ -1,11 +1,20 @@
 <!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>二维码</title>
-<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px;background:#fff;color:#111}
-button{font-size:20px;padding:14px 28px}#qr{display:flex;justify-content:center;margin-top:32px}</style></head>
-<body><h2>用小火箭扫这个二维码</h2><button id="b">生成二维码</button><div id="qr"></div>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:32px;background:#fff;color:#111}
+button{font-size:20px;padding:14px 28px}.box{display:inline-block;margin:20px;vertical-align:top}
+.qr{display:flex;justify-content:center}</style></head>
+<body><h2>依次扫这三个二维码，哪个能导入告诉我</h2><button id="b">生成二维码</button><div id="out"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 document.getElementById('b').addEventListener('click',async function(){
-try{var v=(await navigator.clipboard.readText()).trim();var qr=document.getElementById('qr');qr.innerHTML='';
-if(v){new QRCode(qr,{text:v,width:380,height:380,correctLevel:QRCode.CorrectLevel.M});this.textContent='二维码已生成';}
-else{this.textContent='剪贴板是空的';}}catch(e){this.textContent='读取剪贴板被拒绝，请允许权限后重试';}});
+try{var v=(await navigator.clipboard.readText()).trim();var u=new URL(v);
+var variants=[
+ 'https://x:x@'+u.host+'#URnetwork',
+ 'http://'+u.host+'#URnetwork',
+ u.host
+];
+var out=document.getElementById('out');out.innerHTML='';
+variants.forEach(function(t,i){var d=document.createElement('div');d.className='box';
+d.innerHTML='<h3>第'+(i+1)+'个</h3><div class="qr"></div>';out.appendChild(d);
+new QRCode(d.querySelector('.qr'),{text:t,width:320,height:320,correctLevel:QRCode.CorrectLevel.M});});
+this.textContent='二维码已生成';}catch(e){this.textContent='生成失败：'+e.message;}});
 </script></body></html>
