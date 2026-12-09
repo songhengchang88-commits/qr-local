@@ -8,9 +8,9 @@ button{font-size:20px;padding:14px 28px}.box{display:inline-block;margin:20px;ve
 document.getElementById('b').addEventListener('click',async function(){
 try{var v=(await navigator.clipboard.readText()).trim();var u=new URL(v);
 var variants=[
- 'https://x:x@'+u.host+'#URnetwork',
- 'http://'+u.host+'#URnetwork',
- u.host
+ 'URnetwork = https, '+u.hostname+', '+(u.port||'443'),
+ '[Proxy]\nURnetwork = https, '+u.hostname+', '+(u.port||'443')+'\n[Rule]\nFINAL,URnetwork',
+ 'https,'+u.hostname+','+(u.port||'443')
 ];
 var out=document.getElementById('out');out.innerHTML='';
 variants.forEach(function(t,i){var d=document.createElement('div');d.className='box';
